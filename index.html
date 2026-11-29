@@ -1,0 +1,674 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Confracted | Premium Streetwear for Men &amp; Women</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#060505; --ink:#efe9df; --mute:rgba(239,233,223,.62); --line:rgba(239,233,223,.16);
+  --red:#520000; --blood:#b3120f; --glass:rgba(14,10,10,.46); --dim:.38; --t:0;
+  --pad:clamp(16px,4vw,56px); --nav:68px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--black);scroll-behavior:auto}
+body{font-family:Inconsolata,ui-monospace,Menlo,monospace;color:var(--ink);background:var(--black);text-transform:lowercase;font-size:16px;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit;text-transform:inherit}
+button{cursor:pointer;background:none;border:0}
+img{display:block;max-width:100%}
+::selection{background:var(--blood);color:#fff}
+
+/* ---------- living background ---------- */
+#bg{position:fixed;inset:0;z-index:0;background:#000}
+#bg canvas{position:absolute;inset:0;width:100%;height:100%}
+#bg .shade{position:absolute;inset:0;background:
+  radial-gradient(120% 90% at 50% 40%,rgba(0,0,0,0) 0%,rgba(0,0,0,.55) 100%),
+  linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 55%,rgba(0,0,0,.8) 100%)}
+#bg .dim{position:absolute;inset:0;background:#050303;opacity:var(--dim);transition:opacity .7s ease}
+#bg .tint{position:absolute;inset:0;background:var(--red);mix-blend-mode:soft-light;opacity:.55}
+#bg .grain{position:absolute;inset:-50%;opacity:.13;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1.1s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-5%)}60%{transform:translate(-2%,-3%)}80%{transform:translate(5%,2%)}100%{transform:translate(0,0)}}
+body.deep{--dim:.8}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;top:0;left:0;right:0;height:var(--nav);z-index:40;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 var(--pad);transition:background .4s,backdrop-filter .4s,opacity .5s,transform .5s}
+.nav.solid{background:rgba(6,5,5,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+body.intro .nav{opacity:0;transform:translateY(-12px);pointer-events:none}
+.nav ul{list-style:none;display:flex;gap:clamp(14px,2vw,30px);align-items:center}
+.nav .links a,.nav .tools button{font-size:15px;letter-spacing:.04em;position:relative;padding:6px 0}
+.nav .links a::after,.foot a::after,.ul::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.nav .links a:hover::after,.nav .links a.on::after,.foot a:hover::after,.ul:hover::after{transform:scaleX(1)}
+.nav .tools{justify-content:flex-end}
+.has-sub{position:relative}
+.sub{position:absolute;top:100%;left:-16px;padding:10px 16px 14px;background:rgba(6,5,5,.82);backdrop-filter:blur(14px);border:1px solid var(--line);display:grid;gap:4px;min-width:150px;opacity:0;visibility:hidden;transform:translateY(-6px);transition:.25s}
+.has-sub:hover .sub,.has-sub:focus-within .sub{opacity:1;visibility:visible;transform:none}
+.count{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;margin-left:6px;border-radius:9px;background:var(--blood);font-size:11px;color:#fff}
+.burger{display:none;width:28px;height:28px;position:relative}
+.burger i{position:absolute;left:3px;right:3px;height:1px;background:var(--ink);top:10px}.burger i+i{top:18px}
+
+/* the mark: opens alone, then flies into the nav */
+#mark{position:fixed;z-index:45;left:50%;--s:min(46vw,300px);
+  top:calc(50vh + (var(--nav)/2 - 50vh)*var(--t));
+  width:calc(var(--s) + (38px - var(--s))*var(--t));aspect-ratio:1;
+  transform:translate(-50%,-50%);filter:drop-shadow(0 0 calc(34px - 26px*var(--t)) rgba(190,20,16,.75));will-change:top,width}
+#mark span{display:block;width:100%;height:100%;background:var(--blood);-webkit-mask:url(img/Final_CF_Logo_Red.png) center/contain no-repeat;mask:url(img/Final_CF_Logo_Red.png) center/contain no-repeat;animation:spin 50s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.word{display:block;aspect-ratio:1784/548;background:var(--ink);-webkit-mask:url(img/Final_Worded_Logo_Red_1.png) center/contain no-repeat;mask:url(img/Final_Worded_Logo_Red_1.png) center/contain no-repeat}
+
+/* ---------- film ---------- */
+#home,#view{position:relative;z-index:2}
+#film{height:640vh;position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.beat{position:absolute;inset:0;padding:calc(var(--nav) + 20px) var(--pad) clamp(56px,9vh,96px);display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;opacity:0;visibility:hidden;transition:opacity .6s ease,visibility .6s}
+.beat.on{opacity:1;visibility:visible}
+.beat>*{transform:translateY(26px);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.beat.on>*{transform:none}
+.beat.on>*:nth-child(2){transition-delay:.06s}.beat.on>*:nth-child(3){transition-delay:.12s}.beat.on>*:nth-child(4){transition-delay:.18s}
+.beat.mid{justify-content:center;align-items:center;text-align:center}
+.tag{font-size:13px;letter-spacing:.32em;color:var(--mute);display:flex;gap:14px;align-items:center}
+.tag::before{content:"";width:34px;height:1px;background:var(--blood)}
+.big{font-weight:600;font-size:clamp(54px,12.5vw,190px);line-height:.86;letter-spacing:-.055em;margin:14px 0 18px;text-shadow:0 2px 40px rgba(0,0,0,.6)}
+.beat p{max-width:44ch;color:var(--ink);opacity:.8;margin-bottom:22px;font-size:17px}
+.hero-line{font-weight:500;font-size:clamp(34px,9vw,132px);line-height:.92;letter-spacing:-.05em;text-shadow:0 2px 50px rgba(0,0,0,.7)}
+.hero-line em{font-style:normal;color:var(--blood)}
+.intro-word{position:absolute;left:50%;top:calc(50% + min(26vw,170px));width:min(54vw,330px);transform:translateX(-50%) !important}
+.hint{position:absolute;left:50%;bottom:34px;transform:translateX(-50%) !important;font-size:11px;letter-spacing:.4em;color:var(--mute);display:grid;justify-items:center;gap:10px}
+.hint::after{content:"";width:1px;height:44px;background:linear-gradient(var(--ink),transparent);animation:drop 1.8s ease-in-out infinite}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.btn{display:inline-flex;align-items:center;gap:12px;padding:15px 30px;border:1px solid var(--ink);font-size:14px;letter-spacing:.14em;position:relative;overflow:hidden;transition:color .35s,transform .15s;isolation:isolate}
+.btn::before{content:"";position:absolute;inset:0;background:var(--ink);transform:translateY(101%);transition:transform .4s cubic-bezier(.2,.7,.2,1);z-index:-1}
+.btn:hover{color:#0a0606}.btn:hover::before{transform:none}.btn:active{transform:scale(.98)}
+.btn.red{background:var(--red);border-color:var(--red)}.btn.red:hover{color:#0a0606}
+.btn.full{width:100%;justify-content:center}
+.rail{position:absolute;right:var(--pad);top:50%;transform:translateY(-50%);display:grid;gap:10px;justify-items:end;font-size:12px;letter-spacing:.2em;color:var(--mute);z-index:3}
+.rail b{font-weight:400;display:flex;align-items:center;gap:10px;transition:color .3s}
+.rail b::after{content:"";width:14px;height:1px;background:currentColor;transition:width .4s}
+.rail b.on{color:var(--ink)}.rail b.on::after{width:44px;background:var(--blood)}
+.bar{position:absolute;left:0;bottom:0;height:2px;background:var(--blood);width:100%;transform-origin:left;transform:scaleX(0);z-index:3}
+
+/* ---------- spinning models (turntable frames) ---------- */
+.beat>.spin{position:absolute;--h:min(72vh,860px);--fw:calc(var(--h)*.5625);right:calc(var(--pad) + 2vw);bottom:clamp(40px,7vh,80px);height:var(--h);display:flex;align-items:flex-end;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;transform:none!important;opacity:0;transition:opacity .8s ease .15s}
+.beat.on>.spin{opacity:1}.spin:active{cursor:grabbing}
+.tt{position:relative;width:var(--fw);height:var(--h);flex:none;margin-left:calc(var(--fw)*-.46)}
+.tt:first-child{margin-left:0}
+.tt canvas{width:100%;height:100%;display:block;pointer-events:none;filter:drop-shadow(0 24px 26px rgba(0,0,0,.6));-webkit-mask:linear-gradient(#000 90%,transparent 97%);mask:linear-gradient(#000 90%,transparent 97%)}
+.tt a{position:absolute;left:50%;bottom:-10px;transform:translateX(-50%);width:calc(var(--fw)*.5);text-align:center;font-size:13px;line-height:1.25;letter-spacing:.04em;color:var(--mute);transition:color .3s}
+.tt a:hover{color:var(--ink)}.tt a b{display:block;font-weight:400;color:var(--ink)}
+.spin .floor{position:absolute;left:8%;right:8%;bottom:2%;height:16%;background:radial-gradient(closest-side,rgba(179,18,15,.4),rgba(179,18,15,0) 72%);filter:blur(8px);pointer-events:none}
+.spin.n4{--h:min(62vh,760px)}
+.spin.n1{--h:min(74vh,880px)}
+.spin.n1 .tt{overflow:hidden;width:calc(var(--fw)*1.1)}
+.spin.n1 .tt canvas{position:absolute;left:-42%;bottom:-2%;width:184%;height:184%;-webkit-mask:linear-gradient(transparent 44%,#000 56%,#000 94%,transparent 99%);mask:linear-gradient(transparent 44%,#000 56%,#000 94%,transparent 99%)}
+.spin.n1 .tt a{bottom:8px}
+body.show{--dim:.66}
+
+/* ---------- sections ---------- */
+.sec{padding:clamp(72px,12vh,150px) var(--pad);position:relative}
+.wrap{max-width:1360px;margin:0 auto}
+.h2{font-weight:600;font-size:clamp(38px,6.6vw,96px);line-height:.92;letter-spacing:-.05em}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(28px,5vh,56px)}
+.glass{background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(16px) saturate(120%);-webkit-backdrop-filter:blur(16px) saturate(120%)}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;padding:1px}
+.grid.shop{grid-template-columns:repeat(3,1fr)}.grid.four{grid-template-columns:repeat(4,1fr)}
+.card{position:relative;box-shadow:0 0 0 1px var(--line);background:rgba(10,7,7,.5);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:18px 16px 20px;display:flex;flex-direction:column;transition:background .4s}
+.card:hover{background:rgba(82,0,0,.28)}
+.card .ph{aspect-ratio:2/3;position:relative;margin-bottom:16px}
+.card .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:transform .7s cubic-bezier(.2,.7,.2,1),opacity .5s;filter:drop-shadow(0 26px 30px rgba(0,0,0,.55))}
+.card .ph img.cut{object-position:50% 100%;-webkit-mask:linear-gradient(#000 80%,transparent 99%);mask:linear-gradient(#000 80%,transparent 99%)}
+.card .ph img.alt{opacity:0;object-fit:cover;filter:none}
+.card:hover .ph img.cut{transform:translateY(-10px) scale(1.04)}
+.card.swap:hover .ph img.cut{opacity:0}.card.swap:hover .ph img.alt{opacity:1}
+.badge{position:absolute;top:14px;left:14px;z-index:2;background:var(--red);font-size:11px;letter-spacing:.14em;padding:4px 9px}
+.card h3{font-weight:500;font-size:16px;line-height:1.3}
+.price{display:flex;gap:10px;align-items:baseline;margin-top:6px;font-size:15px}
+.price s{color:var(--mute);font-size:13px}
+.card .add{margin-top:14px;font-size:12px;letter-spacing:.16em;border-top:1px solid var(--line);padding-top:12px;text-align:left;color:var(--mute);transition:color .3s}
+.card .add:hover{color:var(--ink)}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+.about{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(28px,6vw,96px);align-items:center}
+.about .pics{position:relative;aspect-ratio:4/5}
+.about .pics img{position:absolute;object-fit:cover;border:1px solid var(--line)}
+.about .pics img:first-child{left:0;top:0;width:66%;height:84%}
+.about .pics img:last-child{right:0;bottom:0;width:58%;height:44%}
+.quote{font-size:clamp(26px,3.6vw,52px);font-weight:500;letter-spacing:-.04em;line-height:1;margin:10px 0 26px;color:var(--ink)}
+.about p{color:var(--mute);margin-bottom:16px;max-width:52ch;font-size:17px}
+.about .btn{margin-top:14px}
+
+.look{overflow:hidden;padding:0 0 clamp(60px,10vh,120px)}
+.look .track{display:flex;gap:14px;width:max-content;animation:slide 60s linear infinite}
+.look:hover .track{animation-play-state:paused}
+.look figure{height:min(62vh,520px);aspect-ratio:2/3;overflow:hidden;border:1px solid var(--line);flex:none}
+.look figure.wide{aspect-ratio:3/2}
+.look img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1);filter:saturate(.9)}
+.look figure:hover img{transform:scale(1.04)}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* ---------- inner pages ---------- */
+#view{padding-top:var(--nav);min-height:100vh}
+.phead{padding:clamp(56px,11vh,130px) var(--pad) clamp(26px,5vh,54px)}
+.phead .h2{font-size:clamp(46px,9vw,140px)}
+.toolbar{display:flex;gap:14px 26px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:14px 18px;margin-bottom:22px;font-size:14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{border:1px solid var(--line);padding:6px 12px;font-size:13px;transition:.25s}
+.chip:hover{border-color:var(--ink)}.chip.on{background:var(--ink);color:#0a0606;border-color:var(--ink)}
+select,input,textarea{background:rgba(6,5,5,.5);border:1px solid var(--line);padding:11px 14px;border-radius:0;outline:0;width:100%;transition:border-color .25s}
+select{width:auto;padding-right:30px}
+input:focus,textarea:focus,select:focus{border-color:var(--ink)}
+:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
+label{display:block;font-size:12px;letter-spacing:.16em;color:var(--mute);margin:16px 0 6px}
+
+.pdp{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(24px,5vw,80px);padding:clamp(28px,6vh,70px) var(--pad) clamp(70px,10vh,120px);max-width:1460px;margin:0 auto;align-items:start}
+.pdp>*{min-width:0}.rte{overflow-x:auto}
+.pdp .media{position:sticky;top:calc(var(--nav) + 20px)}
+.pdp .main{aspect-ratio:4/5;position:relative;overflow:hidden}
+.pdp .main img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:4%;filter:drop-shadow(0 40px 40px rgba(0,0,0,.6));animation:float 7s ease-in-out infinite;transition:opacity .35s}
+.pdp .main img:not(.photo){object-position:50% 100%;padding:6% 4% 0;-webkit-mask:linear-gradient(#000 84%,transparent 99%);mask:linear-gradient(#000 84%,transparent 99%)}
+.pdp .main img.photo{object-fit:cover;padding:0;filter:none;animation:none}
+@keyframes float{0%,100%{transform:translateY(-8px)}50%{transform:translateY(8px)}}
+.thumbs{display:flex;gap:8px;margin-top:10px;overflow-x:auto}
+.thumbs button{flex:none;width:68px;aspect-ratio:2/3;border:1px solid var(--line);background:rgba(10,7,7,.5);opacity:.6;transition:.25s}
+.thumbs button.on,.thumbs button:hover{opacity:1;border-color:var(--ink)}
+.thumbs img{width:100%;height:100%;object-fit:cover;object-position:top}
+.info .crumb{font-size:12px;letter-spacing:.2em;color:var(--mute)}
+.info h1{font-weight:600;font-size:clamp(34px,4.6vw,68px);line-height:.95;letter-spacing:-.045em;margin:12px 0 14px}
+.info .price{font-size:22px;align-items:center}.info .price s{font-size:16px}.info .price .badge{position:static}
+.sizes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.sizes button{border:1px solid var(--line);padding:12px 4px;font-size:13px;transition:.2s}
+.sizes button:hover{border-color:var(--ink)}.sizes button.on{background:var(--ink);color:#0a0606;border-color:var(--ink)}
+.qty{display:inline-grid;grid-template-columns:44px 52px 44px;border:1px solid var(--line);text-align:center;align-items:center;height:48px}
+.qty button{height:100%}.qty button:hover{background:rgba(239,233,223,.1)}
+.buy{display:grid;grid-template-columns:auto 1fr;gap:10px;margin:22px 0 28px}
+.rte{color:var(--mute);font-size:15px}
+.rte ul{list-style:none;margin-bottom:14px}
+.rte li{padding:7px 0;border-bottom:1px solid var(--line);color:var(--ink)}
+.rte li::before{content:"+ ";color:var(--blood)}
+.rte p{margin-bottom:8px}.rte strong,.rte b{color:var(--ink);font-weight:600}
+.rte table{width:100%;border-collapse:collapse;margin-top:8px;font-size:14px}
+.rte th,.rte td{border:1px solid var(--line);padding:9px 8px;text-align:center}
+.rte th{color:var(--ink);font-weight:600;background:rgba(82,0,0,.35)}
+.rte h2,.rte h3{color:var(--ink);font-size:20px;margin:26px 0 8px;font-weight:600}
+.rte a{text-decoration:underline}
+.doc{max-width:880px;margin:0 auto;padding:clamp(24px,4vw,48px)}
+.docwrap{padding:0 var(--pad) clamp(70px,10vh,120px)}
+.doc.rte ul li::before{content:"— "}
+
+.faq h3{font-size:12px;letter-spacing:.3em;color:var(--blood);margin:34px 0 6px;font-weight:600}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;padding:18px 34px 18px 0;position:relative;font-size:18px;font-weight:500}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:4px;top:14px;font-size:24px;transition:transform .3s;color:var(--mute)}
+.faq details[open] summary::after{transform:rotate(45deg);color:var(--blood)}
+.faq details p{padding:0 0 20px;color:var(--mute);max-width:66ch;text-transform:none}
+.note{font-size:13px;color:var(--mute);margin-top:12px;min-height:1.4em}
+.note.ok{color:var(--ink)}
+
+/* ---------- footer ---------- */
+.foot{position:relative;z-index:2;background:var(--red);padding:64px var(--pad) 28px;font-weight:600;font-size:15px}
+.foot .cols{display:grid;grid-template-columns:1fr 1fr 1.6fr;gap:40px;max-width:1360px;margin:0 auto}
+.foot h4{font-size:12px;letter-spacing:.3em;font-weight:500;opacity:.7;margin-bottom:14px}
+.foot li{list-style:none;margin-bottom:6px}.foot a{position:relative}
+.news{display:flex;border:1px solid var(--ink)}
+.news input{border:0;background:transparent}.news input::placeholder{color:rgba(239,233,223,.6)}
+.news button{padding:0 18px;transition:transform .3s}.news button:hover{transform:translateX(4px)}
+.foot .word{width:min(100%,1360px);margin:56px auto 22px;opacity:.16;background:#fff}
+.foot .base{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center;max-width:1360px;margin:0 auto;font-weight:400;font-size:13px}
+.foot select{background:rgba(0,0,0,.25);border-color:rgba(255,255,255,.3);padding:8px 12px}
+
+/* ---------- drawer, overlays ---------- */
+.veil{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:60;opacity:0;visibility:hidden;transition:.35s}
+.veil.on{opacity:1;visibility:visible}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);z-index:70;background:rgba(8,6,6,.9);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border-left:1px solid var(--line);transform:translateX(102%);transition:transform .5s cubic-bezier(.2,.7,.2,1);display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.drawer header{display:flex;justify-content:space-between;align-items:center;padding:22px 24px;border-bottom:1px solid var(--line);font-size:18px}
+.drawer .items{flex:1;overflow:auto;padding:8px 24px}
+.line{display:grid;grid-template-columns:72px 1fr auto;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);align-items:start}
+.line img{width:72px;aspect-ratio:2/3;object-fit:contain;background:rgba(239,233,223,.06)}
+.line small{color:var(--mute);display:block}
+.line .qty{grid-template-columns:30px 34px 30px;height:32px;margin-top:8px;font-size:14px}
+.line .rm{font-size:12px;color:var(--mute);text-decoration:underline;margin-top:6px}
+.drawer footer{padding:18px 24px 24px;border-top:1px solid var(--line);display:grid;gap:10px}
+.total{display:flex;justify-content:space-between;font-size:19px}
+.empty{color:var(--mute);padding:40px 0;text-align:center}
+.menu{left:0;right:auto;transform:translateX(-102%);border-left:0;border-right:1px solid var(--line)}
+.menu nav{padding:24px;display:grid;gap:4px;font-size:28px;font-weight:600;letter-spacing:-.03em}
+.menu nav a.s{font-size:17px;font-weight:400;padding-left:18px;color:var(--mute);letter-spacing:0}
+.sheet{position:fixed;inset:0;z-index:70;display:grid;place-items:start center;padding:14vh var(--pad) 0;opacity:0;visibility:hidden;transition:.35s;overflow:auto}
+.sheet.on{opacity:1;visibility:visible}
+.sheet .box{width:min(640px,100%);padding:28px;position:relative;background:rgba(8,6,6,.9)}
+.sheet .x,.drawer .x{font-size:13px;letter-spacing:.16em;color:var(--mute)}
+.sheet .x{position:absolute;top:18px;right:20px}
+.sheet h3{font-size:14px;letter-spacing:.24em;margin-bottom:16px;font-weight:500}
+.results{display:grid;gap:2px;margin-top:14px}
+.results a{display:grid;grid-template-columns:48px 1fr auto;gap:14px;align-items:center;padding:8px;transition:background .25s}
+.results a:hover{background:rgba(82,0,0,.4)}
+.results img{width:48px;aspect-ratio:2/3;object-fit:contain}
+.tabs{display:flex;gap:18px;margin-top:16px;font-size:13px;color:var(--mute)}
+.tabs button{text-decoration:underline}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,30px);z-index:90;background:var(--ink);color:#0a0606;padding:12px 20px;font-size:14px;opacity:0;transition:.4s;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (min-width:1500px){body{font-size:18px}.nav .links a,.nav .tools button{font-size:17px}.card h3{font-size:18px}.price{font-size:17px}.tag{font-size:14px}.rte{font-size:17px}.card .add,.btn{font-size:15px}.beat p{font-size:19px}.foot{font-size:17px}.sizes button{font-size:15px}}
+@media (max-width:1020px){.grid{grid-template-columns:repeat(3,1fr)}.grid.shop{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:820px){
+  :root{--nav:58px}
+  .nav .links{display:none}.burger{display:block}
+  .nav .tools .txt{display:none}
+  .grid,.grid.shop,.grid.four{grid-template-columns:repeat(2,1fr)}.price{flex-wrap:wrap}.toolbar>div{flex-wrap:wrap}
+  .about,.pdp{grid-template-columns:1fr}
+  .pdp .media{position:static}
+  .foot .cols{grid-template-columns:1fr 1fr}.foot .cols>div:last-child{grid-column:1/-1}
+  .rail{display:none}
+  .beat>.spin,.beat>.spin.n4,.beat>.spin.n1{--h:44vh;right:auto;left:50%;transform:translateX(-50%)!important;bottom:auto;top:calc(var(--nav) + 2vh)}.spin.n4{--fw:calc(var(--h)*.46)}.spin.n4 .tt canvas{width:122%;margin-left:-11%}.tt a{font-size:10px}.beat .big{font-size:clamp(46px,15vw,90px)}.beat p[data-names]{display:none}
+  .card{padding:12px 10px 14px}.card h3{font-size:14px}
+  .look figure{height:46vh}
+}
+@media (prefers-reduced-motion:reduce){#mark span,.pdp .main img,.look .track,#bg .grain,.hint::after{animation:none}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body class="intro">
+
+<div id="bg" aria-hidden="true"><canvas id="cv"></canvas><div class="tint"></div><div class="shade"></div><div class="dim"></div><div class="grain"></div></div>
+
+<a id="mark" href="#/" aria-label="confracted home"><span></span></a>
+
+<header class="nav" id="nav">
+  <ul class="links">
+    <li><a href="#/" data-r="/">home</a></li>
+    <li class="has-sub"><a href="#/shop" data-r="/shop">shop</a>
+      <div class="sub"><a href="#/collections/tops">tops</a><a href="#/collections/bottoms">bottoms</a><a href="#/collections/outerwear">outerwear</a></div></li>
+    <li><a href="#/faqs" data-r="/faqs">faqs</a></li>
+    <li><a href="#/about" data-r="/about">about us</a></li>
+    <li><a href="#/contact" data-r="/contact">contact</a></li>
+  </ul>
+  <button class="burger" id="openMenu" aria-label="navigation"><i></i><i></i></button>
+  <span></span>
+  <ul class="tools">
+    <li><button id="openSearch">search</button></li>
+    <li class="txt"><button id="openLogin">login</button></li>
+    <li><button id="openCart">cart<span class="count" id="count">0</span></button></li>
+  </ul>
+</header>
+
+<!-- ================= HOME ================= -->
+<div id="home">
+  <section id="film">
+    <div class="stage">
+      <div class="beat mid on" data-a="0" data-b=".12">
+        <span class="word intro-word"></span>
+        <span class="hint">scroll</span>
+      </div>
+      <div class="beat mid" data-a=".15" data-b=".34">
+        <h1 class="hero-line">you’re not <em>alone.</em></h1>
+        <p style="margin:22px auto 26px">premium streetwear for men &amp; women</p>
+        <a class="btn" href="#/shop">shop now <span>→</span></a>
+      </div>
+      <div class="beat" data-a=".37" data-b=".52" data-n="tops">
+        <span class="tag">01 — <span data-count="tops"></span></span>
+        <h2 class="big">tops</h2>
+        <p data-names="tops"></p>
+        <a class="btn" href="#/collections/tops">shop tops <span>→</span></a>
+      </div>
+      <div class="beat" data-a=".55" data-b=".68" data-n="bottoms">
+        <span class="tag">02 — <span data-count="bottoms"></span></span>
+        <h2 class="big">bottoms</h2>
+        <p data-names="bottoms"></p>
+        <a class="btn" href="#/collections/bottoms">shop bottoms <span>→</span></a>
+      </div>
+      <div class="beat" data-a=".71" data-b=".84" data-n="outerwear">
+        <span class="tag">03 — <span data-count="outerwear"></span></span>
+        <h2 class="big">outerwear</h2>
+        <p data-names="outerwear"></p>
+        <a class="btn" href="#/collections/outerwear">shop outerwear <span>→</span></a>
+      </div>
+      <div class="beat mid" data-a=".87" data-b="1.01" data-n="why">
+        <span class="tag" style="justify-content:center">why confracted?</span>
+        <h2 class="hero-line" style="font-size:clamp(32px,6.4vw,96px);margin-top:18px;max-width:16ch">strength is found in our <em>broken pieces.</em></h2>
+      </div>
+      <div class="rail"><b data-n="tops">tops</b><b data-n="bottoms">bottoms</b><b data-n="outerwear">outerwear</b><b data-n="why">why confracted?</b></div>
+      <div class="bar" id="bar"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="after">
+    <div class="wrap">
+      <div class="head reveal"><h2 class="h2">you’re not alone.</h2><a class="btn" href="#/shop">shop all <span>→</span></a></div>
+      <div class="grid reveal" id="homeGrid"></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap about">
+      <div class="pics reveal"><img src="img/DSC09187.jpg" alt="confracted t-shirt in silhouette" loading="lazy"><img src="img/DSCF9930.jpg" alt="confracted hoodie on a green sofa" loading="lazy"></div>
+      <div class="reveal">
+        <span class="tag">why confracted?</span>
+        <p class="quote">"you're not alone"</p>
+        <p>at confracted, we believe that strength is found in our broken pieces. our brand is rooted in the raw, unfiltered reality of mental health, embracing the scars and fractures that make us whole.</p>
+        <p>"confracted" symbolizes the fragments of ourselves that we often feel are lost or broken. it is through these very pieces though, that we rebuild, transform, and grow as human beings.</p>
+        <a class="btn" href="#/about">about confracted <span>→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="look" aria-label="lookbook"><div class="track" id="look"></div></section>
+</div>
+
+<!-- ================= INNER PAGES ================= -->
+<main id="view" hidden></main>
+
+<footer class="foot">
+  <div class="cols">
+    <div><h4>links</h4><ul>
+      <li><a href="#/policies/privacy-policy">privacy policy</a></li><li><a href="#/policies/refund-policy">refund policy</a></li>
+      <li><a href="#/policies/shipping-policy">shipping policy</a></li><li><a href="#/policies/terms-of-service">terms of service</a></li></ul></div>
+    <div><h4>follow us</h4><ul><li>ins</li><li>tiktok</li></ul></div>
+    <div><h4>enter your email so you're never left out</h4>
+      <form class="news" data-stub="newsletter"><input type="email" placeholder="your email" aria-label="your email" required><button aria-label="subscribe">→</button></form>
+      <p class="note"></p></div>
+  </div>
+  <span class="word"></span>
+  <div class="base"><span>© 2026, confracted.</span><span style="opacity:.75;text-transform:none">Concept demo. Not the official Confracted website. Names, logos, film and photos belong to their owners. Spinning model clips are AI-generated from the store's photos. Checkout and forms are switched off.</span>
+    <select aria-label="country/region" id="country"></select></div>
+</footer>
+
+<!-- cart -->
+<div class="veil" id="veil"></div>
+<aside class="drawer" id="cart" aria-label="cart">
+  <header><span>cart <span class="count" id="count2">0</span></span><button class="x" data-close>close</button></header>
+  <div class="items" id="items"></div>
+  <footer>
+    <details><summary style="cursor:pointer;font-size:13px;color:var(--mute)">add order note</summary><textarea id="orderNote" rows="3" style="margin-top:8px" aria-label="order note"></textarea></details>
+    <div class="total"><span>total:</span><span id="total">$0.00</span></div>
+    <small style="color:var(--mute)">taxes and shipping calculated at checkout</small>
+    <button class="btn red full" id="checkout">check out</button>
+    <a class="btn full" href="#/cart" data-close>view cart</a>
+    <p class="note" id="cartNote"></p>
+  </footer>
+</aside>
+
+<aside class="drawer menu" id="menu" aria-label="navigation">
+  <header><span>navigation</span><button class="x" data-close>close</button></header>
+  <nav><a href="#/">home</a><a href="#/shop">shop</a><a class="s" href="#/collections/tops">tops</a><a class="s" href="#/collections/bottoms">bottoms</a><a class="s" href="#/collections/outerwear">outerwear</a><a href="#/faqs">faqs</a><a href="#/about">about us</a><a href="#/contact">contact</a><a class="s" href="#" id="menuLogin">login / register</a></nav>
+</aside>
+
+<div class="sheet" id="search"><div class="box glass"><button class="x" data-close>close</button>
+  <h3>what are you looking for?</h3><input id="q" type="search" placeholder="search" aria-label="search"><div class="results" id="results"></div></div></div>
+
+<div class="sheet" id="login"><div class="box glass" style="width:min(440px,100%)"><button class="x" data-close>close</button><div id="loginBody"></div></div></div>
+
+<div class="toast" id="toast"></div>
+
+<script src="data.js"></script>
+<script>
+(() => {
+const P_ = window.PRODUCTS;
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+P_.forEach(p => { p.cut = 'p/' + p.handle + '-cut.png'; p.all = [p.cut, ...p.imgs]; });
+const P = P_, byH = Object.fromEntries(P.map(p => [p.handle, p]));
+const COL = {
+  tops: ['black-confracted-hoodie','black-confracted-t-shirt','dark-red-ring-hoodie','white-spine-thermal'],
+  bottoms: ['black-baggy-embroidered-sweatpants'],
+  outerwear: ['black-confracted-hoodie','dark-red-ring-hoodie']
+};
+const ORDER = ['black-baggy-embroidered-sweatpants','black-confracted-hoodie','black-confracted-t-shirt','dark-red-ring-hoodie','white-spine-thermal'];
+const OFF = 'switched off in this concept demo.';
+const money = n => '$' + Number(n).toFixed(2);
+const pct = p => Math.round((1 - p.price / p.compare) * 100);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------------- film on canvas ---------------- */
+const N = 214, cv = $('#cv'), ctx = cv.getContext('2d'), frames = new Array(N);
+let cur = 0, shown = -1, scrub = false, target = 0, lastTick = 0;
+const src = i => 'frames/f_' + String(i + 1).padStart(3, '0') + '.jpg';
+function load(i) { if (frames[i]) return; const im = new Image(); im.decoding = 'async'; im.src = src(i); im.onload = () => { im.ok = true; if (shown < 0) draw(true); }; frames[i] = im; }
+for (let i = 0; i < N; i += 6) load(i);
+setTimeout(() => { for (let i = 0; i < N; i++) load(i); }, 300);
+function size() { const d = Math.min(devicePixelRatio || 1, 1.5); cv.width = innerWidth * d; cv.height = innerHeight * d; shown = -1; draw(true); }
+function draw(force) {
+  let i = Math.round(cur) % N; if (i < 0) i = 0;
+  let im = frames[i]; let k = i;
+  while ((!im || !im.ok) && k > 0) { k--; im = frames[k]; }
+  if (!im || !im.ok || (k === shown && !force)) return;
+  shown = k;
+  const s = Math.max(cv.width / im.width, cv.height / im.height), w = im.width * s, h = im.height * s;
+  ctx.drawImage(im, (cv.width - w) / 2, (cv.height - h) / 2, w, h);
+}
+function tick(t) {
+  if (scrub) { cur += (target - cur) * 0.16; if (Math.abs(target - cur) < .05) cur = target; }
+  else if (t - lastTick > 1000 / 14) { cur = (cur + 1) % N; lastTick = t; }
+  draw(); if (typeof spinRings === 'function') spinRings(t); requestAnimationFrame(tick);
+}
+addEventListener('resize', size); size(); requestAnimationFrame(tick);
+
+/* ---------------- scroll: mark, beats, nav ---------------- */
+const film = $('#film'), beats = $$('.beat'), rail = $$('.rail b'), bar = $('#bar'), root = document.documentElement;
+let route = '/', curP = 0;
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+function onScroll() {
+  const y = scrollY;
+  $('#nav').classList.toggle('solid', y > 40 || route !== '/');
+  if (route !== '/') { activeRing = null; document.body.classList.remove('show'); scrub = false; root.style.setProperty('--t', 1); document.body.classList.remove('intro'); document.body.classList.add('deep'); return; }
+  const span = film.offsetHeight - innerHeight, p = clamp(y / span);
+  const inFilm = y < span + innerHeight * .35;
+  scrub = inFilm; target = p * (N - 1); curP = p;
+  const t = clamp((p - .035) / .085), e = t * t * (3 - 2 * t);
+  root.style.setProperty('--t', e.toFixed(4));
+  document.body.classList.toggle('intro', e < .85);
+  document.body.classList.toggle('deep', !inFilm);
+  bar.style.transform = 'scaleX(' + p + ')';
+  let name = '';
+  beats.forEach(b => { const on = p >= +b.dataset.a && p < +b.dataset.b; b.classList.toggle('on', on); if (on) name = b.dataset.n || ''; });
+  rail.forEach(r => r.classList.toggle('on', r.dataset.n === name));
+  activeRing = typeof rings !== 'undefined' && rings[name] ? name : null; if (p > .3) { RINGS.bottoms.forEach(spinLoad); RINGS.outerwear.forEach(spinLoad); } document.body.classList.toggle('show', !!activeRing);
+}
+addEventListener('scroll', onScroll, { passive: true });
+
+/* reveals: position check, since observers can miss clipped nodes */
+function reveals() { $$('.reveal:not(.in)').forEach(el => { const r = el.getBoundingClientRect(); if (r.top < innerHeight * .9 && r.bottom > 0) el.classList.add('in'); }); }
+setInterval(reveals, 180);
+
+/* ---------------- cards ---------------- */
+function card(p) {
+  return `<article class="card swap"><a href="#/products/${p.handle}" aria-label="${esc(p.title)}">
+    <span class="badge">sale -${pct(p)}%</span>
+    <div class="ph"><img class="cut" src="img/${p.cut}" alt="${esc(p.title)}" loading="lazy"><img class="alt" src="img/${p.imgs[1]}" alt="" loading="lazy"></div>
+    <h3>${esc(p.title)}</h3>
+    <div class="price"><span>${money(p.price)}</span><s>${money(p.compare)}</s></div></a>
+    <button class="add" data-quick="${p.handle}">add to cart +</button></article>`;
+}
+$('#homeGrid').innerHTML = ORDER.map(h => card(byH[h])).join('');
+for (const k in COL) {
+  $$(`[data-count="${k}"]`).forEach(e => e.textContent = COL[k].length + (COL[k].length > 1 ? ' pieces' : ' piece'));
+  $$(`[data-names="${k}"]`).forEach(e => e.textContent = COL[k].map(h => byH[h].title).join(' · '));
+}
+const looks = [['DSCF9510.jpg',0],['Mental_Health_Inspired_Clothing.jpg',1],...P.flatMap(p => [[p.imgs[1],0],[p.imgs[3],0]]),['DSCF9930.jpg',1],['DSC09187.jpg',0]];
+$('#look').innerHTML = [...looks, ...looks].map(([f, w]) => `<figure class="${w ? 'wide' : ''}"><img src="img/${f}" alt="" loading="lazy"></figure>`).join('');
+
+/* ---------------- spinning models ---------------- */
+const NF = 120, SW = 'black-baggy-embroidered-sweatpants', BH = 'black-confracted-hoodie', TS = 'black-confracted-t-shirt', RH = 'dark-red-ring-hoodie', WT = 'white-spine-thermal';
+const RINGS = { tops: [BH, TS, RH, WT], bottoms: [SW], outerwear: [BH, RH] };
+const spinFrames = {};
+function spinLoad(h) {
+  if (spinFrames[h]) return spinFrames[h];
+  const arr = spinFrames[h] = [];
+  for (let i = 0; i < NF; i++) { const im = new Image(); im.decoding = 'async'; im.src = 'spin/' + h + '/f_' + String(i + 1).padStart(3, '0') + '.webp'; im.onload = () => { im.ok = true; }; arr.push(im); }
+  return arr;
+}
+const rings = {};
+for (const k in RINGS) {
+  const beat = $(`.beat[data-n="${k}"]`), el = document.createElement('div');
+  el.className = 'spin n' + RINGS[k].length;
+  el.innerHTML = '<div class="floor"></div>' + RINGS[k].map(h => `<div class="tt"><canvas width="450" height="800" role="img" aria-label="${esc(byH[h].title)} turning"></canvas><a href="#/products/${h}"><b>${esc(byH[h].title)}</b>${money(byH[h].price)}</a></div>`).join('');
+  beat.appendChild(el);
+  const R = { el, items: RINGS[k], cvs: $$('canvas', el).map(c => ({ c, x: c.getContext('2d'), last: -1 })), drag: 0, vel: 0, a: +beat.dataset.a, b: +beat.dataset.b };
+  rings[k] = R;
+  let px = null, moved = 0;
+  el.addEventListener('pointerdown', e => { px = e.clientX; moved = 0; R.vel = 0; });
+  addEventListener('pointermove', e => { if (px === null) return; const dx = e.clientX - px; px = e.clientX; moved += Math.abs(dx); R.drag -= dx * .35; R.vel = -dx * .35; });
+  const up = () => { px = null; }; addEventListener('pointerup', up); addEventListener('pointercancel', up);
+  el.addEventListener('click', e => { if (moved > 6) e.preventDefault(); }, true);
+}
+setTimeout(() => RINGS.tops.forEach(spinLoad), 1500);
+let activeRing = null, spinT = 0, lastSpin = 0;
+function spinRings(t) {
+  const dt = Math.min(64, t - lastSpin || 16); lastSpin = t;
+  const R = activeRing && rings[activeRing]; if (!R) return;
+  spinT += dt * .017;                                   /* one turn about every 7 s */
+  if (Math.abs(R.vel) > .02) { R.drag += R.vel; R.vel *= .94; }
+  const p = clamp((curP - R.a) / (R.b - R.a)), base = spinT + p * NF * 1.5 + R.drag;
+  R.cvs.forEach((cv, i) => {
+    const fr = spinLoad(R.items[i]);
+    let f = Math.floor(base + i * 14) % NF; if (f < 0) f += NF;
+    let im = fr[f], k = f, n = 0; while ((!im || !im.ok) && n < NF) { k = (k + NF - 1) % NF; im = fr[k]; n++; }
+    if (!im || !im.ok || k === cv.last) return;
+    cv.last = k; cv.x.clearRect(0, 0, 450, 800); cv.x.drawImage(im, 0, 0, 450, 800);
+  });
+}
+
+/* ---------------- cart ---------------- */
+let cart = []; try { cart = JSON.parse(localStorage.getItem('cf_cart') || '[]'); } catch (e) {}
+const save = () => { try { localStorage.setItem('cf_cart', JSON.stringify(cart)); } catch (e) {} };
+function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 2200); }
+function add(h, size, qty = 1) {
+  const p = byH[h]; size = size || p.sizes[1];
+  const l = cart.find(x => x.h === h && x.s === size); l ? l.q += qty : cart.push({ h, s: size, q: qty });
+  save(); paintCart(); open('cart');
+}
+function lines() {
+  if (!cart.length) return '<p class="empty">your cart is empty</p>';
+  return cart.map((l, i) => { const p = byH[l.h]; return `<div class="line"><img src="img/${p.cut}" alt="">
+    <div><a href="#/products/${p.handle}" data-close>${esc(p.title)}</a><small>size: ${esc(l.s)}</small>
+    <div class="qty"><button data-dec="${i}" aria-label="less">-</button><span>${l.q}</span><button data-inc="${i}" aria-label="more">+</button></div><br><button class="rm" data-rm="${i}">remove</button></div>
+    <span>${money(p.price * l.q)}</span></div>`; }).join('');
+}
+function paintCart() {
+  const n = cart.reduce((a, l) => a + l.q, 0), tot = cart.reduce((a, l) => a + l.q * byH[l.h].price, 0);
+  $('#count').textContent = $('#count2').textContent = n;
+  $('#items').innerHTML = lines(); $('#total').textContent = money(tot);
+  const pg = $('#cartPage'); if (pg) { pg.innerHTML = lines(); $('#cartPageTotal').textContent = money(tot); }
+}
+
+/* ---------------- overlays ---------------- */
+function open(id) { closeAll(); $('#' + id).classList.add('on'); $('#veil').classList.add('on'); if (id === 'search') setTimeout(() => $('#q').focus(), 60); }
+function closeAll() { $$('.drawer.on,.sheet.on,.veil.on').forEach(e => e.classList.remove('on')); }
+$('#veil').onclick = closeAll;
+$('#openCart').onclick = () => open('cart'); $('#openMenu').onclick = () => open('menu'); $('#openSearch').onclick = () => { open('search'); find(''); };
+$('#openLogin').onclick = () => login('login'); $('#menuLogin').onclick = e => { e.preventDefault(); login('login'); };
+addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(); });
+function find(q) {
+  q = q.trim().toLowerCase(); const r = P.filter(p => !q || (p.title + ' ' + p.type).toLowerCase().includes(q));
+  $('#results').innerHTML = r.length ? r.map(p => `<a href="#/products/${p.handle}" data-close><img src="img/${p.cut}" alt=""><span>${esc(p.title)}</span><span>${money(p.price)}</span></a>`).join('') : '<p class="empty">no results</p>';
+}
+$('#q').oninput = e => find(e.target.value);
+function login(mode) {
+  const f = { login: ['login', 'please enter your e-mail and password:', '<label>email</label><input type="email" required><label>password</label><input type="password" required>', 'login'],
+    register: ['register', 'please fill in the information below:', '<label>first name</label><input><label>last name</label><input><label>email</label><input type="email" required><label>password</label><input type="password" required>', 'create my account'],
+    reset: ['reset your password', 'we will send you an email to reset your password.', '<label>email</label><input type="email" required>', 'submit'] }[mode];
+  $('#loginBody').innerHTML = `<h3>${f[0]}</h3><p style="color:var(--mute)">${f[1]}</p><form data-stub="accounts">${f[2]}<button class="btn full" style="margin-top:20px">${f[3]}</button></form><p class="note"></p>
+    <div class="tabs">${mode !== 'login' ? '<button data-login="login">back to login</button>' : '<button data-login="reset">forgot your password?</button><button data-login="register">new customer? register</button>'}</div>`;
+  open('login');
+}
+
+/* ---------------- pages ---------------- */
+const FAQ = [
+ ['about confracted', [['what is confracted?', 'Confracted is an upscale streetwear fashion brand started by co-founders Lucas and Hayden.'], ['where is confracted based?', 'Confracted currently operates out of Maryland, United States.']]],
+ ['sizing & fit', [['how do confracted garments fit?', 'Fit varies by design and silhouette. We recommend reviewing product descriptions and size charts carefully before purchasing.'], ['can i return an item if it doesn’t fit?', 'No. Please refer to the sizing charts for the product you are curious about BEFORE purchasing. All sales are final unless the item has a verified manufacturing defect.']]],
+ ['orders & payments', [['can i cancel or change my order?', 'Orders may only be canceled or modified before they are processed for shipment. Once handed to the carrier, changes or cancellations are not possible.'], ['do you reserve the right to cancel orders?', 'Yes. We may cancel orders due to suspected fraud, inventory issues, or operational concerns.']]],
+ ['shipping', [['where do you ship?', 'We ship worldwide. Domestic orders run fixed rates of shipping while shipping times and prices will vary based on location if ordering outside the United States.'], ['how long does processing take?', 'Orders are processed within 3–5 business days, excluding weekends and holidays.']]],
+ ['returns & refunds', [['what is your return policy?', 'All sales are final unless there is a verified manufacturing defect.'], ['who pays for return shipping?', 'Customers are responsible for return shipping costs unless the item is confirmed to be defective.']]],
+ ['product care', [['how should i care for my confracted clothing?', "Care instructions vary by garment. If you're in doubt, most of our garments we recommend to wash on delicate with cold water. Any colored clothing (such as dark red) should be washed by itself or in a load absent of white clothing."]]],
+ ['contact & support', [['how can i contact confracted?', 'For all inquiries, please email info@confracted.co. We aim to respond within 1–3 business days.']]]
+];
+const head = (t, tag) => `<div class="phead"><div class="wrap">${tag ? `<span class="tag">${tag}</span>` : ''}<h1 class="h2" style="margin-top:14px">${t}</h1></div></div>`;
+let shopState = { sort: 'featured', type: '' };
+function shop(col) {
+  const base = (col ? COL[col] : ORDER).map(h => byH[h]);
+  const types = [...new Set(base.map(p => p.type))].sort();
+  if (!types.includes(shopState.type)) shopState.type = '';
+  let list = base.filter(p => !shopState.type || p.type === shopState.type);
+  const s = shopState.sort, by = { az: (a, b) => a.title.localeCompare(b.title), za: (a, b) => b.title.localeCompare(a.title), lo: (a, b) => a.price - b.price, hi: (a, b) => b.price - a.price }[s];
+  if (by) list = [...list].sort(by);
+  const opt = [['featured', 'featured'], ['az', 'alphabetically, a-z'], ['za', 'alphabetically, z-a'], ['lo', 'price, low to high'], ['hi', 'price, high to low']];
+  return head(col || "you're not alone.", col ? 'collection' : 'shop') + `<div class="docwrap"><div class="wrap">
+    <div class="toolbar glass"><div class="chips"><span style="color:var(--mute)">filter:</span><button class="chip ${!shopState.type ? 'on' : ''}" data-type="">all</button>${types.map(t => `<button class="chip ${shopState.type === t ? 'on' : ''}" data-type="${t}">${t} (${base.filter(p => p.type === t).length})</button>`).join('')}</div>
+    <div style="display:flex;gap:12px;align-items:center"><span style="color:var(--mute)">${list.length} product${list.length === 1 ? '' : 's'}</span><label style="margin:0" for="sort">sort by:</label><select id="sort">${opt.map(o => `<option value="${o[0]}" ${s === o[0] ? 'selected' : ''}>${o[1]}</option>`).join('')}</select></div></div>
+    <div class="grid shop">${list.map(card).join('')}</div></div></div>`;
+}
+function product(p) {
+  return `<div class="pdp"><div class="media"><div class="main glass"><img id="mainImg" src="img/${p.cut}" alt="${esc(p.title)}"></div>
+    <div class="thumbs">${p.all.map((f, i) => `<button class="${i ? '' : 'on'}" data-img="${i}" aria-label="photo ${i + 1}"><img src="img/${f}" alt=""></button>`).join('')}</div></div>
+    <div class="info"><span class="crumb"><a class="ul" style="position:relative" href="#/shop">shop</a> / ${esc(p.type)}</span><h1>${esc(p.title)}</h1>
+    <div class="price"><span>${money(p.price)}</span><s>${money(p.compare)}</s><span class="badge">sale -${pct(p)}%</span></div>
+    <label>size</label><div class="sizes">${p.sizes.map((s, i) => `<button class="${i === 1 ? 'on' : ''}" data-size="${s}">${s}</button>`).join('')}</div>
+    <label>quantity</label><div class="buy"><div class="qty"><button data-q="-1" aria-label="less">-</button><span id="qty">1</span><button data-q="1" aria-label="more">+</button></div>
+    <button class="btn red full" data-add="${p.handle}">add to cart</button></div>
+    <div class="rte">${p.body}</div></div></div>
+    <section class="sec" style="padding-top:0"><div class="wrap"><div class="head"><h2 class="h2" style="font-size:clamp(30px,4.4vw,60px)">you may also like</h2></div><div class="grid four">${P.filter(x => x !== p).map(card).join('')}</div></div></section>`;
+}
+const pages = {
+  '/about': () => head('about us', 'why confracted?') + `<div class="docwrap"><div class="wrap about"><div class="pics"><img src="img/DSC09187.jpg" alt="confracted t-shirt in silhouette"><img src="img/DSCF9930.jpg" alt="confracted hoodie on a green sofa"></div>
+    <div><p class="quote">"you're not alone"</p><span class="tag" style="margin-bottom:16px">about confracted</span>
+    <p>at confracted, we believe that strength is found in our broken pieces. our brand is rooted in the raw, unfiltered reality of mental health, embracing the scars and fractures that make us whole.</p>
+    <p>"confracted" symbolizes the fragments of ourselves that we often feel are lost or broken. it is through these very pieces though, that we rebuild, transform, and grow as human beings.</p>
+    <p>we're here to rewrite the narrative around mental health, showing that vulnerability is not a weakness, but a virtue, and one that simply makes us human.</p>
+    <a class="btn" href="#/shop">discover now <span>→</span></a></div></div></div>`,
+  '/faqs': () => head('faqs') + `<div class="docwrap"><div class="doc glass faq">${FAQ.map(g => `<h3>${g[0]}</h3>` + g[1].map(q => `<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('')).join('')}
+    <div style="margin-top:40px"><p class="quote" style="font-size:28px">didn't find your answer?</p><p style="color:var(--mute);margin-bottom:18px">don't hesitate to contact us.</p><a class="btn" href="#/contact">contact us <span>→</span></a></div></div></div>`,
+  '/contact': () => head('contact us') + `<div class="docwrap"><div class="doc glass"><form data-stub="the contact form"><label>name</label><input name="name"><label>email *</label><input type="email" required><label>phone number</label><input type="tel"><label>message</label><textarea rows="6"></textarea>
+    <button class="btn full" style="margin-top:22px">send question</button></form><p class="note"></p><p class="note">for all inquiries, please email info@confracted.co.</p></div></div>`,
+  '/cart': () => head('cart') + `<div class="docwrap"><div class="doc glass"><div id="cartPage"></div><div class="total" style="margin:22px 0 6px"><span>total:</span><span id="cartPageTotal"></span></div><small style="color:var(--mute)">taxes and shipping calculated at checkout</small><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px"><button class="btn red" id="checkout2">check out</button><a class="btn" href="#/shop">continue shopping</a></div><p class="note" id="cartNote2"></p></div></div>`
+};
+function render() {
+  let r = (location.hash.replace(/^#/, '') || '/'); if (r[0] !== '/') r = '/';
+  closeAll(); route = r;
+  const home = $('#home'), view = $('#view'); let html = null, m;
+  if (r === '/') html = null;
+  else if (r === '/shop') html = shop();
+  else if ((m = r.match(/^\/collections\/(\w+)$/)) && COL[m[1]]) html = shop(m[1]);
+  else if ((m = r.match(/^\/products\/([\w-]+)$/)) && byH[m[1]]) html = product(byH[m[1]]);
+  else if ((m = r.match(/^\/policies\/([\w-]+)$/)) && window.POLICIES[m[1]]) html = head(m[1].replace(/-/g, ' ')) + `<div class="docwrap"><div class="doc glass rte" style="text-transform:none">${window.POLICIES[m[1]]}</div></div>`;
+  else if (pages[r]) html = pages[r]();
+  else { location.hash = '#/'; return; }
+  home.hidden = html !== null; view.hidden = html === null;
+  if (html !== null) view.innerHTML = html;
+  $$('.nav .links a[data-r]').forEach(a => a.classList.toggle('on', a.dataset.r === r || (a.dataset.r === '/shop' && /^\/(collections|products)/.test(r))));
+  document.title = (r === '/' ? '' : (view.querySelector('h1')?.textContent || '') + ' – ') + 'Confracted' + (r === '/' ? ' | Premium Streetwear for Men & Women' : '');
+  paintCart(); scrollTo(0, 0); onScroll();
+}
+let lastRoute = null;
+addEventListener('hashchange', () => { const r = location.hash; if (r !== lastRoute) { shopState = { sort: 'featured', type: '' }; lastRoute = r; } render(); });
+
+/* ---------------- delegated clicks ---------------- */
+document.addEventListener('click', e => {
+  const t = e.target.closest('button,a'); if (!t) return;
+  const d = t.dataset;
+  if ('close' in d) closeAll();
+  if (d.quick) add(d.quick);
+  if (d.add) add(d.add, $('.sizes .on')?.dataset.size, +$('#qty').textContent);
+  if (d.size) { $$('.sizes button').forEach(b => b.classList.toggle('on', b === t)); }
+  if (d.q) { const q = $('#qty'); q.textContent = Math.max(1, +q.textContent + +d.q); }
+  if (d.img) { const p = byH[route.split('/').pop()], i = +d.img, im = $('#mainImg'); im.style.opacity = 0; setTimeout(() => { im.src = 'img/' + p.all[i]; im.classList.toggle('photo', i > 0); im.style.opacity = 1; }, 180); $$('.thumbs button').forEach(b => b.classList.toggle('on', b === t)); }
+  if (d.inc) { cart[+d.inc].q++; save(); paintCart(); }
+  if (d.dec) { const l = cart[+d.dec]; l.q--; if (l.q < 1) cart.splice(+d.dec, 1); save(); paintCart(); }
+  if (d.rm) { cart.splice(+d.rm, 1); save(); paintCart(); }
+  if ('type' in d) { shopState.type = d.type; render(); }
+  if (d.login) login(d.login);
+  if (t.id === 'checkout') $('#cartNote').textContent = 'checkout is ' + OFF;
+  if (t.id === 'checkout2') $('#cartNote2').textContent = 'checkout is ' + OFF;
+  if (t.tagName === 'A' && t.closest('.menu') && t.id !== 'menuLogin') closeAll();
+});
+document.addEventListener('change', e => { if (e.target.id === 'sort') { shopState.sort = e.target.value; render(); } });
+document.addEventListener('submit', e => { const f = e.target.closest('[data-stub]'); if (!f) return; e.preventDefault(); const n = f.parentElement.querySelector('.note'); if (n) { n.textContent = f.dataset.stub + ' is ' + OFF + ' nothing was sent.'; n.classList.add('ok'); } });
+
+$('#country').innerHTML = ['United States','Australia','Austria','Belgium','Canada','Czechia','Denmark','Finland','France','Germany','Hong Kong SAR','Ireland','Israel','Italy','Japan','Malaysia','Netherlands','New Zealand','Norway','Poland','Portugal','Singapore','South Korea','Spain','Sweden','Switzerland','United Arab Emirates','United Kingdom'].map(c => `<option>${c} (USD $)</option>`).join('');
+lastRoute = location.hash; render();
+})();
+</script>
+</body>
+</html>
